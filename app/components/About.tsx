@@ -1,51 +1,47 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { SiNextdotjs, SiLaravel, SiPhp, SiNodedotjs, SiTypescript, SiReact, SiMysql, SiSqlite, SiPostgresql, SiExpress, SiPython, SiAdonisjs } from "react-icons/si";
+import type { IconType } from "react-icons";
+import { SiLaravel, SiNextdotjs, SiReact, SiTypescript, SiTailwindcss, SiNodedotjs, SiExpress, SiAdonisjs, SiPhp, SiPython, SiPostgresql, SiMysql, SiPrisma, SiDocker, SiGit, SiGithub, SiRedis, SiLinux } from "react-icons/si";
 import { useLanguage } from "../contexts/LanguageContext";
 import SectionHeading from "./SectionHeading";
 
 interface Technology {
   name: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: IconType;
+  label: string;
+  color: string;
 }
 
 const technologies: Technology[] = [
-  { name: "Laravel", icon: SiLaravel },
-  { name: "Next.js", icon: SiNextdotjs },
-  { name: "Adonis.js", icon: SiAdonisjs },
-  { name: "React Native", icon: SiReact },
-  { name: "PHP", icon: SiPhp },
-  { name: "Node.js", icon: SiNodedotjs },
-  { name: "Express.js", icon: SiExpress },
-  { name: "React.js", icon: SiReact },
-  { name: "Python", icon: SiPython },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "MySQL", icon: SiMysql },
-  { name: "SQLite", icon: SiSqlite },
-  { name: "PostgreSQL", icon: SiPostgresql },
+  { name: "Laravel", icon: SiLaravel, label: "PHP Framework", color: "text-[#FF2D20]" },
+  { name: "Next.js", icon: SiNextdotjs, label: "React Framework", color: "text-zinc-900 dark:text-white" },
+  { name: "React", icon: SiReact, label: "Frontend Library", color: "text-[#61DAFB]" },
+  { name: "TypeScript", icon: SiTypescript, label: "Typed JavaScript", color: "text-[#3178C6]" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, label: "CSS Framework", color: "text-[#06B6D4]" },
+  { name: "Node.js", icon: SiNodedotjs, label: "JS Runtime", color: "text-[#5FA04E]" },
+  { name: "Express.js", icon: SiExpress, label: "Backend Framework", color: "text-zinc-900 dark:text-white" },
+  { name: "Adonis.js", icon: SiAdonisjs, label: "Node.js Framework", color: "text-[#5A45FF]" },
+  { name: "PHP", icon: SiPhp, label: "Backend Language", color: "text-[#777BB4]" },
+  { name: "Python", icon: SiPython, label: "Programming Language", color: "text-[#3776AB]" },
+  { name: "PostgreSQL", icon: SiPostgresql, label: "Database", color: "text-[#4169E1]" },
+  { name: "MySQL", icon: SiMysql, label: "Database", color: "text-[#4479A1]" },
+  { name: "Prisma", icon: SiPrisma, label: "ORM", color: "text-zinc-900 dark:text-white" },
+  { name: "Docker", icon: SiDocker, label: "Containerization", color: "text-[#2496ED]" },
+  { name: "Git", icon: SiGit, label: "Version Control", color: "text-[#F05032]" },
+  { name: "GitHub", icon: SiGithub, label: "Collaboration", color: "text-zinc-900 dark:text-white" },
+  { name: "Redis", icon: SiRedis, label: "Cache & Queue", color: "text-[#DC382D]" },
+  { name: "Linux", icon: SiLinux, label: "Server & Deployment", color: "text-[#FCC624]" },
 ];
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
+  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut" as const,
-    },
-  },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 
 export default function About() {
@@ -54,51 +50,54 @@ export default function About() {
 
   return (
     <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="max-w-7xl mx-auto">
-      {/* Header */}
-      <SectionHeading title={t("about.title") as string} />
+      <SectionHeading title={t("about.title") as string} subtitle={t("about.subtitle") as string} />
 
-      {/* Description */}
-      <motion.div variants={itemVariants} className="max-w-5xl mx-auto mb-12">
-        <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base sm:text-lg" suppressHydrationWarning>
+      <div className="max-w-3xl mx-auto text-center">
+        <motion.p variants={itemVariants} className="text-sm sm:text-base leading-relaxed muted" suppressHydrationWarning>
           {t("about.description")}
-        </p>
-      </motion.div>
+        </motion.p>
 
-      {/* Skills — chips tanpa kartu */}
-      <motion.div variants={itemVariants} className="max-w-5xl mx-auto mb-12">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4" suppressHydrationWarning>
-          {t("about.skillsTitle")}
-        </h3>
-        <div className="flex flex-wrap gap-2.5" suppressHydrationWarning>
+        <motion.div variants={itemVariants} className="mt-7 flex flex-wrap justify-center gap-2" suppressHydrationWarning>
           {skillsData.map((skill, index) => (
             <span
               key={index}
-              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800/50 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-default"
+              className="px-3.5 py-1.5 rounded-full border border-accent-500/20 bg-accent-500/5 text-xs sm:text-sm font-medium text-accent-700 dark:text-accent-300 transition-colors hover:border-accent-400/50 hover:bg-accent-500/10"
               suppressHydrationWarning
             >
               {skill}
             </span>
           ))}
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
-      {/* Tech Stack — marquee */}
-      <motion.div variants={itemVariants} className="max-w-5xl mx-auto">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-6 text-center" suppressHydrationWarning>
-          {t("about.technologiesTitle")}
-        </h3>
-        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" suppressHydrationWarning>
-          <div className="flex w-max animate-marquee gap-4 pr-4">
-            {[...technologies, ...technologies].map((tech, index) => {
-              const IconComponent = tech.icon;
-              return (
-                <div key={`${tech.name}-${index}`} aria-hidden={index >= technologies.length} className="group flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-gray-200 dark:border-gray-700/60 bg-white dark:bg-gray-800/40 hover:border-blue-300 dark:hover:border-blue-600/60 hover:-translate-y-0.5 transition-all duration-200 shrink-0">
-                  <IconComponent size={22} className="text-gray-600 dark:text-gray-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
-                  <span className="text-sm text-gray-700 dark:text-gray-300 font-medium whitespace-nowrap">{tech.name}</span>
-                </div>
-              );
-            })}
-          </div>
+      <motion.div variants={itemVariants} className="mt-16 sm:mt-20">
+        <div className="text-center mb-8 sm:mb-10">
+          <p className="eyebrow justify-center mb-2" suppressHydrationWarning>
+            {t("about.techEyebrow")}
+          </p>
+          <h3 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white" suppressHydrationWarning>
+            {t("about.techTitle")}
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4" suppressHydrationWarning>
+          {technologies.map((tech) => {
+            const Icon = tech.icon;
+            return (
+              <div
+                key={tech.name}
+                className="group flex items-center gap-2.5 sm:gap-3.5 rounded-xl border border-[color:var(--line)] bg-[color:var(--surface)] p-3 sm:p-4 card-hover"
+              >
+                <span className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-[color:var(--surface-muted)] border border-[color:var(--line)]">
+                  <Icon size={18} className={`${tech.color} transition-transform duration-300 group-hover:scale-110`} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white truncate">{tech.name}</span>
+                  <span className="block text-[10px] sm:text-[11px] muted truncate">{tech.label}</span>
+                </span>
+              </div>
+            );
+          })}
         </div>
       </motion.div>
     </motion.div>

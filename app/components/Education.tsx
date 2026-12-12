@@ -1,9 +1,11 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { LuGraduationCap as GraduationCap, LuUniversity as University } from "react-icons/lu";
 import { useLanguage } from "../contexts/LanguageContext";
 import SectionHeading from "./SectionHeading";
+import ImageCarousel from "./ImageCarousel";
+import { AlbumGallery } from "./Gallery";
 
 interface EducationItem {
   degree: string;
@@ -11,6 +13,11 @@ interface EducationItem {
   period: string;
   description: string[];
 }
+
+const educationDocs = [
+  Array.from({ length: 5 }, (_, index) => `/documentation/polinema/${index + 1}.webp`),
+  Array.from({ length: 6 }, (_, index) => `/documentation/sma/${index + 1}.webp`),
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -23,19 +30,20 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
-      ease: "easeOut" as const,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
 
 export default function Education() {
   const { t } = useLanguage();
+  const [openGallery, setOpenGallery] = useState<{ index: number; start: number } | null>(null);
 
   const educationData: EducationItem[] = [
     {
@@ -57,49 +65,76 @@ export default function Education() {
       {/* Header */}
       <SectionHeading title={t("education.title") as string} subtitle={t("education.subtitle") as string} />
 
-      {/* 2-column grid */}
+      {/* Showcase cards */}
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch" suppressHydrationWarning>
         {educationData.map((edu, index) => (
           <motion.article
             key={index}
             variants={itemVariants}
-            className="group flex flex-col rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/70 p-6 sm:p-8 hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-600/60 transition-all duration-300"
+            className="group relative flex flex-col overflow-hidden rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] transition-all duration-300 hover:border-accent-400/50 hover:shadow-xl hover:shadow-accent-500/5"
             suppressHydrationWarning
           >
-            {/* Period */}
-            <div className="flex items-center gap-2 mb-4">
-              <GraduationCap size={16} className="text-blue-600 dark:text-blue-400" />
-              <span className="text-sm font-semibold text-blue-600 dark:text-blue-400" suppressHydrationWarning>
-                {edu.period}
-              </span>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute right-4 top-4 z-10 select-none font-mono text-[11px] font-bold tracking-widest text-white/70"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <div className="p-3 pb-0">
+              <ImageCarousel
+                images={educationDocs[index].map((src) => ({ src, title: edu.institution }))}
+                onImageClick={(start) => setOpenGallery({ index, start })}
+                className="aspect-[16/10]"
+                sizes="(max-width: 768px) 100vw, 460px"
+                showCaption={false}
+              />
             </div>
 
-            {/* Degree */}
-            <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white leading-tight mb-2" suppressHydrationWarning>
-              {edu.degree}
-            </h3>
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+              {/* Period + degree */}
+              <div className="flex items-center gap-2 mb-3">
+                <GraduationCap size={16} className="text-accent-600 dark:text-accent-400" />
+                <span className="text-sm font-semibold text-accent-600 dark:text-accent-400" suppressHydrationWarning>
+                  {edu.period}
+                </span>
+              </div>
 
-            {/* Institution */}
-            <div className="flex items-center gap-2 mb-5">
-              <University size={16} className="text-blue-600 dark:text-blue-400 flex-shrink-0" />
-              <p className="text-gray-600 dark:text-gray-400 font-medium text-sm sm:text-base" suppressHydrationWarning>
-                {edu.institution}
-              </p>
-            </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white leading-tight mb-2" suppressHydrationWarning>
+                {edu.degree}
+              </h3>
 
-            <div className="border-t border-gray-200 dark:border-gray-700 pt-4 flex-1">
-              <ul className="space-y-2" suppressHydrationWarning>
-                {edu.description.map((item, idx) => (
-                  <li key={idx} className="text-gray-600 dark:text-gray-300 flex items-start gap-3 text-sm sm:text-base leading-relaxed">
-                    <span className="flex-shrink-0 w-1.5 h-1.5 mt-2 rounded-full bg-blue-600 dark:bg-blue-500" />
-                    <span suppressHydrationWarning>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="flex items-start gap-2 mb-5">
+                <University size={16} className="mt-0.5 text-accent-600 dark:text-accent-400 flex-shrink-0" />
+                <p className="muted font-medium text-sm" suppressHydrationWarning>
+                  {edu.institution}
+                </p>
+              </div>
+
+              <div className="border-t border-[color:var(--line)] pt-4 flex-1">
+                <ul className="space-y-2" suppressHydrationWarning>
+                  {edu.description.map((item, idx) => (
+                    <li key={idx} className="muted flex items-start gap-3 text-sm leading-relaxed">
+                      <span className="flex-shrink-0 w-1.5 h-1.5 mt-2 rounded-full bg-accent-600 dark:bg-accent-500" />
+                      <span suppressHydrationWarning>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </motion.article>
         ))}
       </div>
+
+      <AnimatePresence>
+        {openGallery !== null && (
+          <AlbumGallery
+            images={educationDocs[openGallery.index].map((src) => ({ src, title: educationData[openGallery.index].institution }))}
+            initialIndex={openGallery.start}
+            onClose={() => setOpenGallery(null)}
+          />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

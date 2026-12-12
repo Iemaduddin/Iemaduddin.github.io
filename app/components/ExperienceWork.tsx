@@ -1,9 +1,11 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { LuCalendar as Calendar, LuMapPin as MapPin, LuBuilding2 as Building2 } from "react-icons/lu";
 import { useLanguage } from "../contexts/LanguageContext";
 import SectionHeading from "./SectionHeading";
+import ImageCarousel from "./ImageCarousel";
+import { AlbumGallery } from "./Gallery";
 
 interface WorkExperience {
   position: string;
@@ -13,6 +15,12 @@ interface WorkExperience {
   type: string;
   description: string[];
 }
+
+const workDocs = [
+  ["/documentation/wgi.jpg"],
+  ["/documentation/lasbon.webp"],
+  Array.from({ length: 11 }, (_, index) => `/documentation/intern-sai/${index + 1}.webp`),
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -25,19 +33,20 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
-      ease: "easeOut" as const,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
 
 export default function ExperienceWork() {
   const { t } = useLanguage();
+  const [openGallery, setOpenGallery] = useState<{ index: number; start: number } | null>(null);
 
   const workData: WorkExperience[] = [
     {
@@ -71,44 +80,53 @@ export default function ExperienceWork() {
       {/* Header */}
       <SectionHeading title={t("work.title") as string} subtitle={t("work.subtitle") as string} />
 
-      {/* Work list — meta kiri, konten kanan */}
-      <div className="max-w-5xl mx-auto" suppressHydrationWarning>
+      {/* Editorial zig-zag list */}
+      <div className="max-w-6xl mx-auto" suppressHydrationWarning>
         {workData.map((exp, index) => (
           <motion.article
             key={index}
             variants={itemVariants}
-            className="grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-3 py-8 border-b border-gray-200 dark:border-gray-800 last:border-b-0 group hover:bg-gray-50/60 dark:hover:bg-gray-800/30 transition-colors rounded-lg"
+            className="grid lg:grid-cols-2 items-center gap-6 sm:gap-8 lg:gap-14 py-9 sm:py-12 border-b border-[color:var(--line)] last:border-b-0"
             suppressHydrationWarning
           >
-            {/* Meta — left column */}
-            <div className="flex flex-wrap md:flex-col gap-x-4 gap-y-1.5 md:text-right md:items-end">
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400" suppressHydrationWarning>
-                <Calendar size={14} className="shrink-0" />
-                <span suppressHydrationWarning>{exp.period}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400" suppressHydrationWarning>
-                <MapPin size={13} className="text-blue-600/70 dark:text-blue-400/70 shrink-0" />
-                <span suppressHydrationWarning>{exp.location}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-full px-2.5 py-0.5" suppressHydrationWarning>
-                <Building2 size={12} className="text-blue-600/70 dark:text-blue-400/70 shrink-0" />
-                <span suppressHydrationWarning>{exp.type}</span>
-              </span>
-            </div>
+            {/* Media */}
+            <div className={`relative ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+              <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-accent-600 dark:text-accent-400" suppressHydrationWarning>
+                  <Calendar size={13} className="shrink-0" />
+                  <span suppressHydrationWarning>{exp.period}</span>
+                </span>
+                <span className="hidden sm:block h-3.5 w-px bg-[color:var(--line)]" aria-hidden />
+                <span className="inline-flex items-center gap-1.5 muted" suppressHydrationWarning>
+                  <MapPin size={13} className="text-accent-600/70 dark:text-accent-400/70 shrink-0" />
+                  <span suppressHydrationWarning>{exp.location}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] px-2.5 py-0.5 font-medium text-zinc-600 dark:text-zinc-300" suppressHydrationWarning>
+                  <Building2 size={11} className="text-accent-600/70 dark:text-accent-400/70 shrink-0" />
+                  <span suppressHydrationWarning>{exp.type}</span>
+                </span>
+              </div>
 
-            {/* Content — right column */}
-            <div className="min-w-0">
-              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white leading-tight mb-1" suppressHydrationWarning>
+              <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-zinc-900 dark:text-white leading-tight mb-1" suppressHydrationWarning>
                 {exp.position}
               </h3>
-              <p className="text-blue-600 dark:text-blue-400 font-semibold text-sm sm:text-base mb-4" suppressHydrationWarning>
+              <p className="text-accent-600 dark:text-accent-400 font-semibold text-sm sm:text-base mb-5" suppressHydrationWarning>
                 {exp.company}
               </p>
+              <ImageCarousel
+                images={workDocs[index].map((src) => ({ src, title: exp.company }))}
+                onImageClick={(start) => setOpenGallery({ index, start })}
+                className="aspect-[16/10]"
+                sizes="(max-width: 1024px) 100vw, 520px"
+              />
+            </div>
 
+            {/* Content */}
+            <div className={`min-w-0 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
               <ul className="space-y-2" suppressHydrationWarning>
                 {exp.description.map((item, idx) => (
-                  <li key={idx} className="text-gray-600 dark:text-gray-300 flex items-start gap-3 text-sm sm:text-base leading-relaxed">
-                    <span className="flex-shrink-0 w-1.5 h-1.5 mt-2 rounded-full bg-blue-600 dark:bg-blue-500" />
+                  <li key={idx} className="muted flex items-start gap-3 text-sm leading-relaxed">
+                    <span className="flex-shrink-0 w-1.5 h-1.5 mt-2 rounded-full bg-accent-600 dark:bg-accent-500" />
                     <span suppressHydrationWarning>{item}</span>
                   </li>
                 ))}
@@ -117,6 +135,16 @@ export default function ExperienceWork() {
           </motion.article>
         ))}
       </div>
+
+      <AnimatePresence>
+        {openGallery !== null && (
+          <AlbumGallery
+            images={workDocs[openGallery.index].map((src) => ({ src, title: workData[openGallery.index].position, description: workData[openGallery.index].company }))}
+            initialIndex={openGallery.start}
+            onClose={() => setOpenGallery(null)}
+          />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

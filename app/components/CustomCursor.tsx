@@ -1,6 +1,6 @@
 "use client";
-import React, { useEffect, useState, useSyncExternalStore } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 
 function subscribe(callback: () => void) {
   const fineMq = window.matchMedia("(pointer: fine)");
@@ -24,6 +24,9 @@ function getServerSnapshot() {
 export default function CustomCursor() {
   const enabled = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [hovering, setHovering] = useState(false);
+  const [trails, setTrails] = useState<{ id: number; x: number; y: number; angle: number }[]>([]);
+  const previousPoint = useRef<{ x: number; y: number } | null>(null);
+  const trailId = useRef(0);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -36,6 +39,17 @@ export default function CustomCursor() {
     const onMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
+      const previous = previousPoint.current;
+      if (previous && Math.hypot(e.clientX - previous.x, e.clientY - previous.y) > 18) {
+        const id = trailId.current++;
+        setTrails((items) => [...items.slice(-7), {
+          id,
+          x: (e.clientX + previous.x) / 2,
+          y: (e.clientY + previous.y) / 2,
+          angle: Math.atan2(e.clientY - previous.y, e.clientX - previous.x) * (180 / Math.PI),
+        }]);
+        }
+      previousPoint.current = { x: e.clientX, y: e.clientY };
     };
     const onOver = (e: MouseEvent) => {
       if (e.target instanceof Element) {
@@ -45,6 +59,7 @@ export default function CustomCursor() {
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mouseover", onOver, { passive: true });
     return () => {
+      previousPoint.current = null;
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseover", onOver);
     };
@@ -54,19 +69,33 @@ export default function CustomCursor() {
 
   return (
     <>
+      <AnimatePresence>
+        {trails.map((trail) => (
+          <motion.span
+            key={trail.id}
+            aria-hidden
+            initial={{ opacity: 0.8, scaleX: 1 }}
+            animate={{ opacity: 0, scaleX: 0.15 }}
+            transition={{ duration: 0.42, ease: "easeOut" }}
+            onAnimationComplete={() => setTrails((items) => items.filter((item) => item.id !== trail.id))}
+            style={{ left: trail.x, top: trail.y, rotate: trail.angle }}
+            className="pointer-events-none fixed z-[149] h-[2px] w-12 origin-right rounded-full bg-gradient-to-l from-accent-300 via-accent-500/70 to-transparent shadow-[0_0_10px_rgba(45,212,191,0.65)]"
+          />
+        ))}
+      </AnimatePresence>
       <motion.div
         aria-hidden
         style={{ x: outerX, y: outerY }}
         animate={{ scale: hovering ? 1.7 : 1 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="fixed top-0 left-0 z-[150] w-9 h-9 -ml-[18px] -mt-[18px] rounded-full border border-blue-500/60 pointer-events-none"
+        className="fixed top-0 left-0 z-[150] w-9 h-9 -ml-[18px] -mt-[18px] rounded-full border border-accent-500/60 pointer-events-none"
       >
-        {hovering && <div className="absolute inset-1 rounded-full bg-blue-500/10" />}
+        {hovering && <div className="absolute inset-1 rounded-full bg-accent-500/10" />}
       </motion.div>
       <motion.div
         aria-hidden
         style={{ x: mouseX, y: mouseY }}
-        className="fixed top-0 left-0 z-[151] w-1.5 h-1.5 -ml-[3px] -mt-[3px] rounded-full bg-blue-600 dark:bg-blue-400 pointer-events-none"
+        className="fixed top-0 left-0 z-[151] w-1.5 h-1.5 -ml-[3px] -mt-[3px] rounded-full bg-accent-600 dark:bg-accent-400 pointer-events-none"
       />
     </>
   );

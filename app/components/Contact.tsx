@@ -1,37 +1,20 @@
 "use client";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LuMail as Mail, LuMapPin as MapPin, LuGithub as Github, LuLinkedin as Linkedin, LuChevronLeft as ChevronLeft, LuChevronRight as ChevronRight, LuCopy as Copy, LuCheck as Check } from "react-icons/lu";
-import Image from "next/image";
-import { AlbumGallery } from "./Gallery";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Navigation } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
+import { LuMail as Mail, LuMapPin as MapPin, LuGithub as Github, LuLinkedin as Linkedin, LuCopy as Copy, LuCheck as Check } from "react-icons/lu";
 import { useLanguage } from "../contexts/LanguageContext";
 import SectionHeading from "./SectionHeading";
+import ImageCarousel from "./ImageCarousel";
+import { AlbumGallery } from "./Gallery";
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
+  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
 };
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut" as const,
-    },
-  },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 
 const EMAIL = "iemaduddin17@gmail.com";
@@ -39,30 +22,18 @@ const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Bangkalan%2C%2
 
 export default function Contact() {
   const { t } = useLanguage();
-  const [openGallery, setOpenGallery] = useState(false);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
 
   const contactInfo = [
-    {
-      icon: Mail,
-      label: t("contact.email"),
-      value: EMAIL,
-      href: `mailto:${EMAIL}`,
-    },
-    {
-      icon: MapPin,
-      label: t("contact.location"),
-      value: "Kab. Bangkalan, Jawa Timur",
-      href: MAPS_URL,
-    },
+    { icon: Mail, label: t("contact.email"), value: EMAIL, href: `mailto:${EMAIL}` },
+    { icon: MapPin, label: t("contact.location"), value: "Kab. Bangkalan, Jawa Timur", href: MAPS_URL },
   ];
 
-  const screenshots = [
-    { title: "Full Stack Web Dev", description: "Wahana Global Immedia", src: "/documentation/wgi.jpg" },
-    { title: "Full Stack Web Dev", description: "Magang PT. Surabaya Autocomp Indonesia", src: "/documentation/sai.webp" },
-    { title: "Pimpinan Organisasi Kemahasiswaan Intra", description: "Pelantikan Pimpinan OKI", src: "/documentation/pelantikan-pimoki.webp" },
-    { title: "Pimpinan Organisasi Kemahasiswaan Intra", description: "Pelantikan Komite Pertimbangan", src: "/documentation/pelantikan-komper.webp" },
-  ];
+  const screenshots = Array.from({ length: 12 }, (_, index) => ({
+    src: `/documentation/exp/${index + 1}.webp`,
+    title: t("contact.documentation") as string,
+  }));
 
   const copyEmail = async () => {
     try {
@@ -76,41 +47,44 @@ export default function Contact() {
 
   return (
     <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="max-w-7xl mx-auto">
-      {/* Header */}
       <SectionHeading title={t("contact.title") as string} subtitle={t("contact.subtitle") as string} />
 
-      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-14 items-start [&>*]:min-w-0">
-        {/* Contact info — baris ringkas tanpa kartu tebal */}
+      <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-stretch">
+        {/* Left — info + CTA */}
         <motion.div variants={itemVariants} className="space-y-8">
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4" suppressHydrationWarning>
+            <h3 className="eyebrow mb-4" suppressHydrationWarning>
               {t("contact.info")}
             </h3>
-            <div className="space-y-1">
+            <p className="text-sm sm:text-base leading-relaxed muted mb-6" suppressHydrationWarning>
+              {t("contact.ctaText")}
+            </p>
+
+            <div className="space-y-2">
               {contactInfo.map((info, index) => {
                 const isEmail = info.href.startsWith("mailto:");
-                const rowClass = "flex items-center gap-4 px-3 py-3 -mx-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group";
-
                 const content = (
                   <>
-                    <span className="p-2 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 shrink-0 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
-                      <info.icon size={18} />
+                    <span className="shrink-0 rounded-xl border border-accent-500/20 bg-accent-500/10 p-2.5 text-accent-600 dark:text-accent-300 transition-colors group-hover:bg-accent-500/15">
+                      <info.icon size={17} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-xs text-gray-500 dark:text-gray-400" suppressHydrationWarning>
+                      <span className="block text-[10px] uppercase tracking-[0.16em] muted" suppressHydrationWarning>
                         {info.label}
                       </span>
-                      <span className="block text-sm sm:text-base text-gray-900 dark:text-white font-medium truncate" suppressHydrationWarning>
+                      <span className="block truncate text-sm font-semibold text-zinc-900 dark:text-white" suppressHydrationWarning>
                         {info.value}
                       </span>
                     </span>
                   </>
                 );
 
+                const rowClass = "group flex items-center gap-3.5 rounded-xl border border-[color:var(--line)] bg-[color:var(--surface)] px-3 py-2.5 transition-colors hover:border-accent-400/40";
+
                 if (isEmail) {
                   return (
                     <div key={index} className={rowClass}>
-                      <a href={info.href} className="flex items-center gap-4 min-w-0 flex-1">
+                      <a href={info.href} className="flex min-w-0 flex-1 items-center gap-3.5">
                         {content}
                       </a>
                       <button
@@ -118,8 +92,7 @@ export default function Contact() {
                         onClick={copyEmail}
                         aria-label={copied ? (t("contact.copied") as string) : (t("contact.copyEmail") as string)}
                         title={copied ? (t("contact.copied") as string) : (t("contact.copyEmail") as string)}
-                        className="shrink-0 p-2 rounded-lg text-gray-400 dark:text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
-                        suppressHydrationWarning
+                        className="shrink-0 rounded-lg p-2 text-zinc-400 transition-colors hover:bg-accent-500/10 hover:text-accent-500"
                       >
                         {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
                       </button>
@@ -134,77 +107,35 @@ export default function Contact() {
                 );
               })}
             </div>
-          </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4" suppressHydrationWarning>
-              {t("contact.social")}
-            </h3>
-            <div className="flex gap-3">
-              <a
-                href="https://github.com/Iemaduddin"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="p-3 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >
-                <Github size={20} />
+            <div className="mt-5 flex gap-2.5">
+              <a href="https://github.com/Iemaduddin" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-xl border border-[color:var(--line)] p-2.5 text-zinc-500 dark:text-zinc-400 transition-colors hover:border-accent-400/50 hover:text-accent-500">
+                <Github size={18} />
               </a>
-              <a
-                href="https://linkedin.com/in/iemaduddin"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="p-3 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >
-                <Linkedin size={20} />
+              <a href="https://linkedin.com/in/iemaduddin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="rounded-xl border border-[color:var(--line)] p-2.5 text-zinc-500 dark:text-zinc-400 transition-colors hover:border-accent-400/50 hover:text-accent-500">
+                <Linkedin size={18} />
               </a>
             </div>
           </div>
         </motion.div>
 
-        {/* Documentation */}
-        <motion.div variants={itemVariants} className="relative w-full min-w-0 overflow-hidden">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4" suppressHydrationWarning>
-            {t("contact.documentation")}
-          </h3>
-          <div className="relative w-full max-w-full overflow-hidden">
-            <button
-              aria-label="Previous"
-              className="contact-swiper-prev hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/50 text-white items-center justify-center hover:bg-black/70 transition"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              aria-label="Next"
-              className="contact-swiper-next hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/50 text-white items-center justify-center hover:bg-black/70 transition"
-            >
-              <ChevronRight size={20} />
-            </button>
-            <Swiper
-              modules={[Pagination, Navigation]}
-              pagination={{ clickable: true }}
-              navigation={{ nextEl: ".contact-swiper-next", prevEl: ".contact-swiper-prev" }}
-              spaceBetween={16}
-              slidesPerView={1}
-              className="w-full max-w-full overflow-hidden !pb-10"
-            >
-              {screenshots.map((img, i) => (
-                <SwiperSlide key={i} className="!w-full">
-                  <button
-                    type="button"
-                    onClick={() => setOpenGallery(true)}
-                    className="relative w-full h-56 sm:h-72 md:h-80 rounded-xl overflow-hidden cursor-pointer group border border-gray-200 dark:border-gray-700"
-                    aria-label={img.title}
-                  >
-                    <Image src={img.src} alt={img.title || `screenshot-${i}`} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" priority={i === 0} />
-                    <span className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
-                  </button>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+        {/* Right — documentation slider */}
+        <motion.div variants={itemVariants} className="flex min-h-[340px] min-w-0 flex-col">
+          <div className="mb-4">
+            <h3 className="eyebrow" suppressHydrationWarning>
+              {t("contact.documentation")}
+            </h3>
           </div>
-          <AnimatePresence>{openGallery && <AlbumGallery images={screenshots} onClose={() => setOpenGallery(false)} />}</AnimatePresence>
+
+          <ImageCarousel
+            images={screenshots}
+            onImageClick={(i) => setOpenIndex(i)}
+            priority
+            className="min-h-[300px] flex-1 sm:min-h-[400px]"
+            sizes="(max-width: 1024px) 100vw, 55vw"
+          />
+
+          <AnimatePresence>{openIndex !== null && <AlbumGallery images={screenshots} initialIndex={openIndex} onClose={() => setOpenIndex(null)} />}</AnimatePresence>
         </motion.div>
       </div>
     </motion.div>

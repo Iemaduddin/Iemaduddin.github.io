@@ -16,7 +16,9 @@ export const translations = {
 
     // Jumbotron
     "jumbotron.welcome": "Welcome to my Portfolio",
-    "jumbotron.available": "Available for freelance",
+    "jumbotron.available": "Available for work",
+    "jumbotron.eyebrow": "Hello, I'm",
+    "jumbotron.rolePrefix": "A",
     "jumbotron.greeting": "Hi, I'm",
     "jumbotron.description": "I build web systems that turn complex data and workflows into simple, useful products.",
     "jumbotron.getInTouch": "Get In Touch",
@@ -25,12 +27,18 @@ export const translations = {
 
     // About
     "about.title": "About Me",
+    "about.subtitle": "Turning complex requirements into reliable digital products.",
+    "about.techTitle": "Tools I work with",
     "about.description":
-      "Full Stack Developer with 2+ years of hands-on experience building and maintaining web applications using PHP, Laravel, Next.js, TypeScript, React.js, Node.js, and Python. Experienced in end-to-end software development, API and third-party integrations, web scraping, AI-integrated solutions, database management, deployment, and production maintenance. Also experienced in developing data-driven solutions for social media analytics and implementing technical SEO practices.",
+      "Full Stack Developer with 3+ years of hands-on experience building and maintaining web applications using PHP, Laravel, Next.js, TypeScript, React.js, Node.js, and Python. Experienced in end-to-end software development, API and third-party integrations, web scraping, AI-integrated solutions, database management, deployment, and production maintenance. Also experienced in developing data-driven solutions for social media analytics and implementing technical SEO practices.",
     "about.skills": ["Problem Solving", "Team Collaboration", "Team Leadership", "Critical Thinking", "Time Management", "Decision Making"],
     "about.skillsTitle": "Skills",
     "about.downloadCV": "Download CV",
+    "about.previewCV": "View CV",
+    "about.cvTitle": "Curriculum Vitae - Iemaduddin",
+    "about.cvHint": "Preview CV. Use the PDF toolbar to download.",
     "about.technologiesTitle": "Tech Stack",
+    "about.techEyebrow": "Skills & Technologies",
     // Education
     "education.title": "Education",
     "education.subtitle": "Academic journey and achievements",
@@ -65,7 +73,7 @@ export const translations = {
     "org.experience1.location": "State Polytechnic of Malang",
     "org.experience1.description": [
       "Achieved key performance results: 95.28% accomplishment of the General Chair Vision & Mission KPI (Key Performance Indicator) and 93.46% overall Management Period KPI achievement.",
-      "Lead the movement of the Himpunan Mahasiswa Teknologi Informasi (HMTI) organizationLed and managed HMTI, overseeing more than 50 members, coordinating organizational operations, strategic decision-making, and stakeholder communication at the departmental level.",
+      "Lead the movement of the Himpunan Mahasiswa Teknologi Informasi (HMTI) organization Led and managed HMTI, overseeing more than 50 members, coordinating organizational operations, strategic decision-making, and stakeholder communication at the departmental level.",
       "Designed and executed organizational strategies, work programs, activity agendas, and time schedules; supervised and evaluated the performance of all functionaries; and coordinated major meetings and events to ensure effective program execution. ",
     ],
     "org.experience2.title": "Departemen PSDM - Organizing Committee",
@@ -187,6 +195,7 @@ export const translations = {
     ],
     // Projects
     "projects.title": "Projects",
+    "projects.subtitle": "A selection of systems and products I have built.",
     "projects.hris-mobile-application.title": "HRIS Mobile Application",
     "projects.hris-mobile-application.description": "A mobile Human Resource Information System (HRIS) application for Android and iOS, built with Expo Router. It connects to the HRIS mobile Application & REST API to provide employees and managers with access to attendance, employee requests, approvals, payroll, and other HR services on mobile devices.",
     "projects.hris-mobile-application.features": [
@@ -379,10 +388,27 @@ export const translations = {
     "projects.features": "Features",
     "projects.close": "Close",
 
+    // Stats
+    "stats.years": "Years of Experience",
+    "stats.projects": "Projects Completed",
+    "stats.certificates": "Certificates & Awards",
+    "stats.gpa": "Cumulative GPA",
+
     // Contact
     "contact.title": "Get In Touch",
     "contact.subtitle": "Have a project in mind? Let's work together!",
     "contact.info": "Contact Information",
+    "contact.ctaText": "Have a project in mind, a question, or just want to say hi? Email me directly and I'll get back to you soon.",
+    "contact.sendEmail": "Send an Email",
+    "contact.responseNote": "Fast response via email — usually within 1–2 days.",
+    "contact.formTitle": "Write a Message",
+    "contact.formSubtitle": "Fill in the form below — it will open your email app.",
+    "contact.name": "Name",
+    "contact.namePlaceholder": "Your name",
+    "contact.message": "Message",
+    "contact.messagePlaceholder": "Tell me about your project...",
+    "contact.send": "Send Message",
+    "contact.formNote": "Or email me directly at",
     "contact.social": "Social Media",
     "contact.email": "Email",
     "contact.phone": "Phone",
@@ -398,6 +424,7 @@ export const translations = {
     "footer.quickLinkItem2": "Projects",
     "footer.quickLinkItem3": "Contact",
     "footer.connect": "Connect with me",
+    "footer.rights": "All rights reserved.",
   },
   id: {
     // Preloader
@@ -416,7 +443,9 @@ export const translations = {
 
     // Jumbotron
     "jumbotron.welcome": "Selamat Datang di Portfolio Saya",
-    "jumbotron.available": "Terbuka untuk freelance",
+    "jumbotron.available": "Terbuka untuk proyek",
+    "jumbotron.eyebrow": "Hai, saya",
+    "jumbotron.rolePrefix": "Seorang",
     "jumbotron.greeting": "Hai, Saya",
     "jumbotron.description": "Saya membangun web system yang mengubah data dan alur kerja kompleks menjadi produk yang sederhana dan berguna.",
     "jumbotron.getInTouch": "Hubungi Saya",
@@ -425,12 +454,18 @@ export const translations = {
 
     // About
     "about.title": "Tentang Saya",
+    "about.subtitle": "Mengubah kebutuhan kompleks menjadi produk digital yang andal.",
+    "about.techTitle": "Tools yang saya gunakan",
     "about.description":
-      "Full Stack Developer dengan pengalaman praktis lebih dari 2 tahun dalam build dan maintenance aplikasi web menggunakan PHP, Laravel, Next.js, TypeScript, React.js, Node.js, dan Python. Berpengalaman dalam develop software secara menyeluruh, integrasi API dan pihak ketiga, web scraping, solusi terintegrasi AI, pengelolaan basis data, penerapan, dan pemeliharaan produksi. Selain itu, berpengalaman dalam mengembangkan solusi berbasis data untuk analitik media sosial serta menerapkan praktik SEO teknis.",
+      "Full Stack Developer dengan pengalaman praktis lebih dari 3 tahun dalam build dan maintenance aplikasi web menggunakan PHP, Laravel, Next.js, TypeScript, React.js, Node.js, dan Python. Berpengalaman dalam develop software secara menyeluruh, integrasi API dan pihak ketiga, web scraping, solusi terintegrasi AI, pengelolaan basis data, penerapan, dan pemeliharaan produksi. Selain itu, berpengalaman dalam mengembangkan solusi berbasis data untuk analitik media sosial serta menerapkan praktik SEO teknis.",
     "about.skills": ["Pemecahan Masalah", "Kolaborasi Tim", "Kepemimpinan Tim", "Berpikir Kritis", "Manajemen Waktu", "Pengambilan Keputusan"],
     "about.skillsTitle": "Keterampilan",
     "about.downloadCV": "Unduh CV",
+    "about.previewCV": "Lihat CV",
+    "about.cvTitle": "Curriculum Vitae - Iemaduddin",
+    "about.cvHint": "Pratinjau CV. Gunakan toolbar PDF untuk mengunduh.",
     "about.technologiesTitle": "Teknologi yang Digunakan",
+    "about.techEyebrow": "Keahlian & Teknologi",
     // Education
     "education.title": "Pendidikan",
     "education.subtitle": "Catatan akademik dan pencapaian",
@@ -588,6 +623,7 @@ export const translations = {
 
     // Projects
     "projects.title": "Proyek",
+    "projects.subtitle": "Kumpulan sistem dan produk yang telah saya bangun.",
     "projects.hris-mobile-application.title": "HRIS Mobile Application",
     "projects.hris-mobile-application.description": "Aplikasi mobile HRIS untuk Android dan iOS dengan Expo Router. Backend API berada di repository HRIS.",
     "projects.hris-mobile-application.features": [
@@ -784,10 +820,27 @@ export const translations = {
     "projects.viewGallery": "Lihat Galeri",
     "projects.close": "Tutup",
 
+    // Stats
+    "stats.years": "Tahun Pengalaman",
+    "stats.projects": "Proyek Selesai",
+    "stats.certificates": "Sertifikat & Penghargaan",
+    "stats.gpa": "IPK Kumulatif",
+
     // Contact
-    "contact.title": "Mari Terhubung",
+    "contact.title": "Hubungi Saya",
     "contact.subtitle": "Punya proyek? Mari bekerja sama!",
     "contact.info": "Informasi Kontak",
+    "contact.ctaText": "Punya proyek, pertanyaan, atau sekadar ingin menyapa? Email saya langsung dan saya akan segera membalas.",
+    "contact.sendEmail": "Kirim Email",
+    "contact.responseNote": "Respon cepat via email — biasanya dalam 1–2 hari.",
+    "contact.formTitle": "Tulis Pesan",
+    "contact.formSubtitle": "Isi form di bawah — akan membuka aplikasi email Anda.",
+    "contact.name": "Nama",
+    "contact.namePlaceholder": "Nama Anda",
+    "contact.message": "Pesan",
+    "contact.messagePlaceholder": "Ceritakan tentang proyek Anda...",
+    "contact.send": "Kirim Pesan",
+    "contact.formNote": "Atau email langsung ke",
     "contact.social": "Media Sosial",
     "contact.email": "Email",
     "contact.phone": "Telepon",
@@ -803,6 +856,7 @@ export const translations = {
     "footer.quickLinkItem2": "Proyek",
     "footer.quickLinkItem3": "Kontak",
     "footer.connect": "Terhubung dengan Saya",
+    "footer.rights": "Hak cipta dilindungi.",
     "footer.cta.title": "Punya ide? Mari bicara.",
     "footer.cta.subtitle": "Saya terbuka untuk proyek freelance, kolaborasi, atau sekadar ngobrol santai soal teknologi.",
     "footer.cta.button": "Hubungi Saya",

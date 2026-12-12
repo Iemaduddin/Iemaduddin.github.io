@@ -42,7 +42,7 @@ const itemVariants = {
 };
 
 const CATEGORY_CONFIG: Record<string, { icon: IconType; badge: string }> = {
-  certification: { icon: Award, badge: "bg-blue-600" },
+  certification: { icon: Award, badge: "bg-accent-600" },
   copyright: { icon: Copyright, badge: "bg-purple-600" },
   award: { icon: Trophy, badge: "bg-amber-500" },
   organization: { icon: Users, badge: "bg-emerald-600" },
@@ -111,8 +111,8 @@ export default function Certification() {
                   onClick={() => changeFilter(chip.key)}
                   className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
                     active
-                      ? "bg-blue-600 dark:bg-blue-500 border-blue-600 dark:border-blue-500 text-white shadow-md shadow-blue-600/20"
-                      : "bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
+                      ? "bg-accent-600 dark:bg-accent-500 border-accent-600 dark:border-accent-500 text-white shadow-md shadow-accent-600/20"
+                      : "bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:border-accent-400 dark:hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400"
                   }`}
                   suppressHydrationWarning
                 >
@@ -142,7 +142,7 @@ export default function Certification() {
                   suppressHydrationWarning
                 >
                   <TiltCard max={5} className="h-full">
-                  <div className="group flex flex-col h-full rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/70 p-6 hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-600/60 transition-all duration-300">
+                  <div className="group flex flex-col h-full rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-ink-800/70 p-6 hover:shadow-xl hover:border-accent-300 dark:hover:border-accent-600/60 transition-all duration-300">
                   {/* Certificate image — click to preview */}
                   <button
                     type="button"
@@ -168,7 +168,7 @@ export default function Certification() {
 
                   {/* Icon + issuer */}
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors shrink-0">
+                    <span className="p-2.5 rounded-xl bg-accent-50 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400 group-hover:bg-accent-100 dark:group-hover:bg-accent-900/50 transition-colors shrink-0">
                       <Icon size={20} />
                     </span>
                     <div className="min-w-0">
@@ -195,7 +195,7 @@ export default function Certification() {
                   {/* Credential ID */}
                   <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
                     <div className="flex items-center gap-1.5 mb-1">
-                      <Hash size={12} className="text-blue-600 dark:text-blue-400 shrink-0" />
+                      <Hash size={12} className="text-accent-600 dark:text-accent-400 shrink-0" />
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500" suppressHydrationWarning>
                         {t("certificates.credential")}
                       </span>
@@ -221,7 +221,7 @@ export default function Certification() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:border-accent-400 dark:hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
               suppressHydrationWarning
             >
               {t("certificates.showMore")}

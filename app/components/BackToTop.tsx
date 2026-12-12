@@ -50,9 +50,9 @@ export default function ScrollToTopButton({ offset = 200 }: ScrollToTopButtonPro
             title="Kembali ke atas"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            className="group flex items-center gap-2 bg-blue-700 text-zinc-200  dark:text-white 
-                       border border-zinc-200 dark:border-zinc-700 rounded-full shadow-lg p-3
-                       hover:shadow-xl hover:-translate-y-1 transition-all duration-300 focus:outline-none"
+            className="group flex items-center gap-2 bg-accent-500 text-white 
+                       border border-transparent rounded-full shadow-lg shadow-accent-500/20 p-3
+                       hover:bg-accent-400 hover:-translate-y-1 transition-all duration-300 focus:outline-none"
           >
             <RiArrowUpLine className="w-6 h-6" />
             <AnimatePresence>
