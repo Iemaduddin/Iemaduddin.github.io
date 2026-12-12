@@ -33,6 +33,7 @@ function completeIntro() {
 
 export default function Preloader() {
   const show = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const year = useSyncExternalStore(subscribe, () => new Date().getFullYear(), () => new Date().getFullYear());
 
   useEffect(() => {
     if (!show) return;
@@ -57,7 +58,7 @@ export default function Preloader() {
         >
           <div className="text-center">
             <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.4em] text-accent-400">
-              Portfolio / 2026
+              Portfolio / {year ?? ""}
             </p>
             <h1 className="font-display text-5xl font-extrabold tracking-[-0.06em] text-white sm:text-7xl">
               DIDIN<span className="text-accent-400">.</span>
