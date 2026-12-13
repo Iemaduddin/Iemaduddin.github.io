@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 function subscribe(callback: () => void) {
   const fineMq = window.matchMedia("(pointer: fine)");
@@ -24,9 +24,8 @@ function getServerSnapshot() {
 export default function CustomCursor() {
   const enabled = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [hovering, setHovering] = useState(false);
-  const [trails, setTrails] = useState<{ id: number; x: number; y: number; angle: number }[]>([]);
+  const trailLayer = useRef<HTMLDivElement>(null);
   const previousPoint = useRef<{ x: number; y: number } | null>(null);
-  const trailId = useRef(0);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -36,19 +35,32 @@ export default function CustomCursor() {
   useEffect(() => {
     if (!enabled) return;
 
+    const nodes = Array.from(trailLayer.current?.children ?? []) as HTMLElement[];
+    let nodeIndex = 0;
+    let lastTrailAt = 0;
+
     const onMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
       const previous = previousPoint.current;
-      if (previous && Math.hypot(e.clientX - previous.x, e.clientY - previous.y) > 18) {
-        const id = trailId.current++;
-        setTrails((items) => [...items.slice(-7), {
-          id,
-          x: (e.clientX + previous.x) / 2,
-          y: (e.clientY + previous.y) / 2,
-          angle: Math.atan2(e.clientY - previous.y, e.clientX - previous.x) * (180 / Math.PI),
-        }]);
+      const now = performance.now();
+      if (previous && now - lastTrailAt > 32 && Math.hypot(e.clientX - previous.x, e.clientY - previous.y) > 26) {
+        lastTrailAt = now;
+        const node = nodes[nodeIndex++ % nodes.length];
+        if (node) {
+          node.style.left = `${(e.clientX + previous.x) / 2}px`;
+          node.style.top = `${(e.clientY + previous.y) / 2}px`;
+          node.style.rotate = `${Math.atan2(e.clientY - previous.y, e.clientX - previous.x) * (180 / Math.PI)}deg`;
+          node.getAnimations().forEach((animation) => animation.cancel());
+          node.animate(
+            [
+              { opacity: 0.8, transform: "scaleX(1)" },
+              { opacity: 0, transform: "scaleX(0.15)" },
+            ],
+            { duration: 420, easing: "ease-out" },
+          );
         }
+      }
       previousPoint.current = { x: e.clientX, y: e.clientY };
     };
     const onOver = (e: MouseEvent) => {
@@ -69,20 +81,14 @@ export default function CustomCursor() {
 
   return (
     <>
-      <AnimatePresence>
-        {trails.map((trail) => (
-          <motion.span
-            key={trail.id}
-            aria-hidden
-            initial={{ opacity: 0.8, scaleX: 1 }}
-            animate={{ opacity: 0, scaleX: 0.15 }}
-            transition={{ duration: 0.42, ease: "easeOut" }}
-            onAnimationComplete={() => setTrails((items) => items.filter((item) => item.id !== trail.id))}
-            style={{ left: trail.x, top: trail.y, rotate: trail.angle }}
-            className="pointer-events-none fixed z-[149] h-[2px] w-12 origin-right rounded-full bg-gradient-to-l from-accent-300 via-accent-500/70 to-transparent shadow-[0_0_10px_rgba(45,212,191,0.65)]"
+      <div ref={trailLayer} aria-hidden className="pointer-events-none fixed inset-0 z-[149] overflow-hidden">
+        {Array.from({ length: 6 }, (_, index) => (
+          <span
+            key={index}
+            className="pointer-events-none absolute h-[2px] w-12 origin-right rounded-full bg-gradient-to-l from-accent-300 via-accent-500/70 to-transparent opacity-0 shadow-[0_0_10px_rgba(45,212,191,0.65)]"
           />
         ))}
-      </AnimatePresence>
+      </div>
       <motion.div
         aria-hidden
         style={{ x: outerX, y: outerY }}

@@ -86,11 +86,11 @@ export default function ExperienceWork() {
           <motion.article
             key={index}
             variants={itemVariants}
-            className="grid lg:grid-cols-2 items-center gap-6 sm:gap-8 lg:gap-14 py-9 sm:py-12 border-b border-[color:var(--line)] last:border-b-0"
+            className="grid grid-cols-1 lg:grid-cols-2 items-center gap-6 sm:gap-8 lg:gap-14 py-9 sm:py-12 border-b border-[color:var(--line)] last:border-b-0"
             suppressHydrationWarning
           >
             {/* Media */}
-            <div className={`relative ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+            <div className={`relative min-w-0 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-accent-600 dark:text-accent-400" suppressHydrationWarning>
                   <Calendar size={13} className="shrink-0" />

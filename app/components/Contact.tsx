@@ -49,7 +49,7 @@ export default function Contact() {
     <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="max-w-7xl mx-auto">
       <SectionHeading title={t("contact.title") as string} subtitle={t("contact.subtitle") as string} />
 
-      <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-stretch">
         {/* Left — info + CTA */}
         <motion.div variants={itemVariants} className="space-y-8">
           <div>
@@ -130,7 +130,6 @@ export default function Contact() {
           <ImageCarousel
             images={screenshots}
             onImageClick={(i) => setOpenIndex(i)}
-            priority
             className="min-h-[300px] flex-1 sm:min-h-[400px]"
             sizes="(max-width: 1024px) 100vw, 55vw"
           />

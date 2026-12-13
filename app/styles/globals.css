@@ -213,3 +213,17 @@ h6 {
   background: #2dd4bf;
   opacity: 1;
 }
+
+@media (max-width: 768px) {
+  .blur-2xl {
+    filter: blur(16px);
+  }
+
+  .blur-3xl {
+    filter: blur(24px);
+  }
+
+  .animate-spin-slow {
+    animation: none;
+  }
+}
