@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeContext } from "./Providers";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -11,7 +12,9 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const { theme, toggleTheme } = React.useContext(ThemeContext);
-  const { language, setLanguage, t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const otherLocale = locale === "en" ? "id" : "en";
+  const languageHref = `/${otherLocale}/${activeSection && activeSection !== "home" ? `#${activeSection}` : ""}`;
 
   const navItems = [
     { name: t("nav.home"), href: "#home" },
@@ -98,14 +101,15 @@ export default function Navbar() {
             </div>
 
             <div className="hidden lg:flex items-center gap-1.5 xl:gap-2">
-              <button
-                onClick={() => setLanguage(language === "en" ? "id" : "en")}
+              <Link
+                href={languageHref}
                 className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full border border-[color:var(--line)] text-zinc-600 dark:text-zinc-300 hover:text-accent-600 dark:hover:text-accent-300 hover:border-accent-400/40 transition-colors xl:px-3"
-                title={language === "en" ? "Switch to Indonesian" : "Ganti ke English"}
+                title={otherLocale === "en" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
+                aria-label={otherLocale === "en" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
               >
                 <Languages size={15} />
-                <span className="text-[11px] font-semibold uppercase tracking-wide">{language}</span>
-              </button>
+                <span className="text-[11px] font-semibold uppercase tracking-wide">{otherLocale}</span>
+              </Link>
               <button
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
@@ -124,9 +128,9 @@ export default function Navbar() {
 
             {/* Mobile Menu Button */}
             <div className="lg:hidden flex items-center gap-1.5">
-              <button onClick={() => setLanguage(language === "en" ? "id" : "en")} aria-label="Toggle language" className="p-2 rounded-lg border border-[color:var(--line)] text-zinc-600 dark:text-zinc-300">
-                <span className="text-[10px] font-bold uppercase">{language}</span>
-              </button>
+              <Link href={languageHref} aria-label={otherLocale === "en" ? "Switch to English" : "Ganti ke Bahasa Indonesia"} className="p-2 rounded-lg border border-[color:var(--line)] text-zinc-600 dark:text-zinc-300">
+                <span className="text-[10px] font-bold uppercase">{otherLocale}</span>
+              </Link>
               <button onClick={toggleTheme} aria-label="Toggle theme" className="p-2 rounded-lg border border-[color:var(--line)] text-zinc-600 dark:text-zinc-300">
                 {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
               </button>

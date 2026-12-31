@@ -1,21 +1,21 @@
 "use client";
 
-import Navbar from "./components/Navbar";
-import Jumbotron from "./components/Jumbotron";
-import Stats from "./components/Stats";
-import About from "./components/About";
-import Education from "./components/Education";
-import ExperienceOrg from "./components/ExperienceOrg";
-import ExperienceWork from "./components/ExperienceWork";
-import Certification from "./components/Certification";
-import Projects from "./components/Project/Projects";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import BackToTop from "./components/BackToTop";
-import Preloader from "./components/Preloader";
-import SmoothScroll from "./components/SmoothScroll";
-import CustomCursor from "./components/CustomCursor";
-import ScrollProgressBar from "./components/ScrollProgressBar";
+import Navbar from "../components/Navbar";
+import Jumbotron from "../components/Jumbotron";
+import Stats from "../components/Stats";
+import About from "../components/About";
+import Education from "../components/Education";
+import ExperienceOrg from "../components/ExperienceOrg";
+import ExperienceWork from "../components/ExperienceWork";
+import Certification from "../components/Certification";
+import Projects from "../components/Project/Projects";
+import Contact from "../components/Contact";
+import Footer from "../components/Footer";
+import BackToTop from "../components/BackToTop";
+import Preloader from "../components/Preloader";
+import SmoothScroll from "../components/SmoothScroll";
+import CustomCursor from "../components/CustomCursor";
+import ScrollProgressBar from "../components/ScrollProgressBar";
 
 const sectionShell = "relative py-20 md:py-28";
 const container = "mx-auto max-w-7xl px-4 sm:px-6";

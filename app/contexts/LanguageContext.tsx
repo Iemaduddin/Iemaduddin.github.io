@@ -1,65 +1,26 @@
 "use client";
-import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
+import React, { createContext, useCallback, useContext } from "react";
 import { translations, TranslationKey } from "../locales/translations";
 
-type Language = "en" | "id";
+export type Locale = "en" | "id";
 
 interface LanguageContextType {
-  language: Language;
-  setLanguage: (lang: Language) => void;
+  locale: Locale;
   t: (key: TranslationKey | string) => string | string[];
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-let currentLanguage: Language = "en";
-const listeners = new Set<() => void>();
-
-function emitChange() {
-  listeners.forEach((listener) => listener());
-}
-
-function subscribeLanguage(listener: () => void) {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-function getLanguageSnapshot(): Language {
-  return currentLanguage;
-}
-
-function getLanguageServerSnapshot(): Language {
-  return "en";
-}
-
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const language = useSyncExternalStore(subscribeLanguage, getLanguageSnapshot, getLanguageServerSnapshot);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("language") as Language | null;
-    if (saved && (saved === "en" || saved === "id") && saved !== currentLanguage) {
-      currentLanguage = saved;
-      emitChange();
-    }
-  }, []);
-
-  const setLanguage = useCallback((lang: Language) => {
-    currentLanguage = lang;
-    localStorage.setItem("language", lang);
-    emitChange();
-  }, []);
-
+export const LanguageProvider: React.FC<{ locale: Locale; children: React.ReactNode }> = ({ locale, children }) => {
   const t = useCallback(
     (key: TranslationKey | string): string | string[] => {
-      const value = translations[language][key as TranslationKey];
+      const value = translations[locale][key as TranslationKey];
       return value || key;
     },
-    [language],
+    [locale],
   );
 
-  return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>;
+  return <LanguageContext.Provider value={{ locale, t }}>{children}</LanguageContext.Provider>;
 };
 
 export const useLanguage = () => {

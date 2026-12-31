@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { LanguageProvider } from "../contexts/LanguageContext";
+import { LanguageProvider, type Locale } from "../contexts/LanguageContext";
 
 type Theme = "light" | "dark";
 
@@ -14,7 +14,7 @@ export const ThemeContext = React.createContext<ThemeContextType>({
   toggleTheme: () => {},
 });
 
-export default function Providers({ children }: { children: React.ReactNode }) {
+export default function Providers({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<Theme>("dark");
 
@@ -53,7 +53,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <LanguageProvider>
+    <LanguageProvider locale={locale}>
       <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>
     </LanguageProvider>
   );

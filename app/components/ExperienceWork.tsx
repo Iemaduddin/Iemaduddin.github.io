@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { LuCalendar as Calendar, LuMapPin as MapPin, LuBuilding2 as Building2, LuBookOpen as BookOpen, LuExternalLink as ExternalLink } from "react-icons/lu";
 import { FaWhatsapp, FaTiktok } from "react-icons/fa6";
@@ -18,6 +19,7 @@ interface WorkExperience {
   position: string;
   company: string;
   companyUrl?: string;
+  companyLogo?: string;
   links?: WorkLink[];
   period: string;
   location: string;
@@ -76,6 +78,7 @@ export default function ExperienceWork() {
       position: t("work.experience1.position") as string,
       company: t("work.experience1.company") as string,
       companyUrl: t("work.experience1.companyUrl") as string,
+      companyLogo: "/documentation/webkecil/webkecilstudio.png",
       links: [
         {
           label: t("work.experience1.link1.label") as string,
@@ -165,15 +168,33 @@ export default function ExperienceWork() {
                     href={exp.companyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-accent-600 dark:text-accent-400 font-semibold text-sm sm:text-base hover:underline"
+                    className="inline-flex items-center gap-2 text-accent-600 dark:text-accent-400 font-semibold text-sm sm:text-base hover:underline"
                     suppressHydrationWarning
                   >
-                    {exp.company}
+                    {exp.companyLogo && (
+                      <Image
+                        src={exp.companyLogo}
+                        alt={`${exp.company} logo`}
+                        width={32}
+                        height={32}
+                        className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg object-cover border border-[color:var(--line)] bg-white shrink-0"
+                      />
+                    )}
+                    <span suppressHydrationWarning>{exp.company}</span>
                     <ExternalLink size={14} className="shrink-0" />
                   </a>
                 ) : (
-                  <p className="text-accent-600 dark:text-accent-400 font-semibold text-sm sm:text-base" suppressHydrationWarning>
-                    {exp.company}
+                  <p className="inline-flex items-center gap-2 text-accent-600 dark:text-accent-400 font-semibold text-sm sm:text-base" suppressHydrationWarning>
+                    {exp.companyLogo && (
+                      <Image
+                        src={exp.companyLogo}
+                        alt={`${exp.company} logo`}
+                        width={32}
+                        height={32}
+                        className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg object-cover border border-[color:var(--line)] bg-white shrink-0"
+                      />
+                    )}
+                    <span suppressHydrationWarning>{exp.company}</span>
                   </p>
                 )}
               </div>
