@@ -1,25 +1,48 @@
 "use client";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LuCalendar as Calendar, LuMapPin as MapPin, LuBuilding2 as Building2 } from "react-icons/lu";
+import { LuCalendar as Calendar, LuMapPin as MapPin, LuBuilding2 as Building2, LuBookOpen as BookOpen, LuExternalLink as ExternalLink } from "react-icons/lu";
+import { FaWhatsapp, FaTiktok } from "react-icons/fa6";
 import { useLanguage } from "../contexts/LanguageContext";
 import SectionHeading from "./SectionHeading";
 import ImageCarousel from "./ImageCarousel";
 import { AlbumGallery } from "./Gallery";
 
+interface WorkLink {
+  label: string;
+  url: string;
+  kind?: "catalog" | "whatsapp" | "tiktok";
+}
+
 interface WorkExperience {
   position: string;
   company: string;
+  companyUrl?: string;
+  links?: WorkLink[];
   period: string;
   location: string;
   type: string;
   description: string[];
 }
 
-const workDocs = [
-  ["/documentation/wgi.jpg"],
-  ["/documentation/lasbon.webp"],
-  Array.from({ length: 11 }, (_, index) => `/documentation/intern-sai/${index + 1}.webp`),
+interface WorkDoc {
+  src: string;
+  title?: string;
+}
+
+const workDocs: WorkDoc[][] = [
+  [
+    { src: "/documentation/webkecil/pondok-pesantren.webp", title: "Pondok Pesantren" },
+    { src: "/documentation/webkecil/florist.webp", title: "Florist" },
+    { src: "/documentation/webkecil/kost-management.webp", title: "Kost Management" },
+    { src: "/documentation/webkecil/villa-rental.webp", title: "Villa Rental" },
+    { src: "/documentation/webkecil/kursus-online.webp", title: "Kursus Online" },
+    { src: "/documentation/webkecil/furniture-kayu-jati.webp", title: "Furniture Kayu Jati" },
+    { src: "/documentation/webkecil/studio-fotografi.webp", title: "Studio Fotografi" },
+  ],
+  [{ src: "/documentation/wgi.jpg" }],
+  [{ src: "/documentation/lasbon.webp" }],
+  Array.from({ length: 11 }, (_, index) => ({ src: `/documentation/intern-sai/${index + 1}.webp` })),
 ];
 
 const containerVariants = {
@@ -52,6 +75,24 @@ export default function ExperienceWork() {
     {
       position: t("work.experience1.position") as string,
       company: t("work.experience1.company") as string,
+      companyUrl: t("work.experience1.companyUrl") as string,
+      links: [
+        {
+          label: t("work.experience1.link1.label") as string,
+          url: t("work.experience1.link1.url") as string,
+          kind: "catalog",
+        },
+        {
+          label: t("work.experience1.link2.label") as string,
+          url: t("work.experience1.link2.url") as string,
+          kind: "whatsapp",
+        },
+        {
+          label: t("work.experience1.link3.label") as string,
+          url: t("work.experience1.link3.url") as string,
+          kind: "tiktok",
+        },
+      ],
       period: t("work.experience1.period") as string,
       location: t("work.experience1.location") as string,
       type: t("work.experience1.type") as string,
@@ -72,6 +113,14 @@ export default function ExperienceWork() {
       location: t("work.experience3.location") as string,
       type: t("work.experience3.type") as string,
       description: t("work.experience3.description") as string[],
+    },
+    {
+      position: t("work.experience4.position") as string,
+      company: t("work.experience4.company") as string,
+      period: t("work.experience4.period") as string,
+      location: t("work.experience4.location") as string,
+      type: t("work.experience4.type") as string,
+      description: t("work.experience4.description") as string[],
     },
   ];
 
@@ -110,11 +159,46 @@ export default function ExperienceWork() {
               <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-zinc-900 dark:text-white leading-tight mb-1" suppressHydrationWarning>
                 {exp.position}
               </h3>
-              <p className="text-accent-600 dark:text-accent-400 font-semibold text-sm sm:text-base mb-5" suppressHydrationWarning>
-                {exp.company}
-              </p>
+              <div className={exp.links && exp.links.length > 0 ? "mb-3" : "mb-5"}>
+                {exp.companyUrl ? (
+                  <a
+                    href={exp.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-accent-600 dark:text-accent-400 font-semibold text-sm sm:text-base hover:underline"
+                    suppressHydrationWarning
+                  >
+                    {exp.company}
+                    <ExternalLink size={14} className="shrink-0" />
+                  </a>
+                ) : (
+                  <p className="text-accent-600 dark:text-accent-400 font-semibold text-sm sm:text-base" suppressHydrationWarning>
+                    {exp.company}
+                  </p>
+                )}
+              </div>
+              {exp.links && exp.links.length > 0 && (
+                <div className="mb-5 flex flex-wrap items-center gap-2">
+                  {exp.links.map((link) => {
+                    const Icon = link.kind === "whatsapp" ? FaWhatsapp : link.kind === "tiktok" ? FaTiktok : BookOpen;
+                    return (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] px-3 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-300 transition-colors hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400"
+                        suppressHydrationWarning
+                      >
+                        <Icon size={12} className="text-accent-600/70 dark:text-accent-400/70 shrink-0" />
+                        <span suppressHydrationWarning>{link.label}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
               <ImageCarousel
-                images={workDocs[index].map((src) => ({ src, title: exp.company }))}
+                images={workDocs[index].map((doc) => ({ src: doc.src, title: doc.title ?? exp.company }))}
                 onImageClick={(start) => setOpenGallery({ index, start })}
                 className="aspect-[16/10]"
                 sizes="(max-width: 1024px) 100vw, 520px"
@@ -139,7 +223,7 @@ export default function ExperienceWork() {
       <AnimatePresence>
         {openGallery !== null && (
           <AlbumGallery
-            images={workDocs[openGallery.index].map((src) => ({ src, title: workData[openGallery.index].position, description: workData[openGallery.index].company }))}
+            images={workDocs[openGallery.index].map((doc) => ({ src: doc.src, title: doc.title ?? workData[openGallery.index].position, description: workData[openGallery.index].company }))}
             initialIndex={openGallery.start}
             onClose={() => setOpenGallery(null)}
           />
